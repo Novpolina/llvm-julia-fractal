@@ -1,0 +1,13 @@
+LLVM 18.1.3
+Generator regeneration: identical
+Baseline (original app.c):
+frame=0 pixels=294912 fnv1a64=44e864e95e2f7ccd
+frame=1 pixels=294912 fnv1a64=3b20f8e09c974d59
+frame=2 pixels=294912 fnv1a64=cb565f79c5b7d9fd
+frame=3 pixels=294912 fnv1a64=90831a0c7425e67d
+Generated IR: verifier OK; only app + two graphics declarations; native frames match
+headless / Interpreter: 4 complete frames match original C
+headless / MCJIT: 4 complete frames match original C
+SDL2 / Interpreter: 4 complete frames match original C
+SDL2 / MCJIT: 4 complete frames match original C
+Unsupported internal call: rejected

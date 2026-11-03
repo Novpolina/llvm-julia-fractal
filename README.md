@@ -113,3 +113,17 @@ python3 tools/decode_trace.py statistics/Os --kind instructions --limit 40
 Тесты проверяют рантайм-ветвление, раскрытие вложенных/циклических phi,
 повторные операнды, фильтр app.c, повторное применение Pass, частоты окон
 и совпадение результатов с неинструментированной сборкой.
+
+## Задание №3: IR-генератор и интерпретация
+
+Добавлен [генератор логического модуля](irgen/app_ir_gen.cpp), который
+строит IR вызовами `IRBuilder`. [ExecutionEngine](irgen/run.cpp) исполняет
+его через LLVM Interpreter или MCJIT с пробросом графических функций.
+Генерируется только вызываемая `app`: вычислительные функции встроены в неё
+при `-O2`. Подробности и воспроизведение — [irgen/README.md](irgen/README.md).
+
+```bash
+make irgen LLVM_CONFIG=llvm-config-18
+make irgen-run LLVM_CONFIG=llvm-config-18 TRACE_FRAMES=2
+make irgen-test LLVM_CONFIG=llvm-config-18
+```

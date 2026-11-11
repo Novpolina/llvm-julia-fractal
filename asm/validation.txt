@@ -1,0 +1,16 @@
+All 18 data opcodes: edge cases + seeded random values match independent Python semantics in 3 modes
+Branches: forward/backward, nonzero condition=2, untaken path and register aliasing passed
+Phi lowering: simultaneous cyclic copies and HALT passed in all modes
+Parser: invalid opcode, arity, register, immediate, label and fallthrough rejected
+IR: verifier passed; extern uses do_* with native IR branches; full has only graphics externals
+Original C, 4 frames:
+frame=0 pixels=294912 fnv1a64=44e864e95e2f7ccd
+frame=1 pixels=294912 fnv1a64=3b20f8e09c974d59
+frame=2 pixels=294912 fnv1a64=cb565f79c5b7d9fd
+frame=3 pixels=294912 fnv1a64=90831a0c7425e67d
+headless / sim: 4 complete frames match original C
+headless / extern: 4 complete frames match original C
+headless / full: 4 complete frames match original C
+SDL2 / sim: 4 complete frames match original C
+SDL2 / extern: 4 complete frames match original C
+SDL2 / full: 4 complete frames match original C

@@ -127,3 +127,17 @@ make irgen LLVM_CONFIG=llvm-config-18
 make irgen-run LLVM_CONFIG=llvm-config-18 TRACE_FRAMES=2
 make irgen-test LLVM_CONFIG=llvm-config-18
 ```
+
+## Задание №4: собственная ISA и ASM2IR
+
+[Julia32](asm/ISA.md) — набор инструкций на основе статистики задания №2
+и IR фрактала. [Приложение на ASM](asm/app.s) исполняется тремя способами:
+симуляция, ASM2IR с эмулирующими функциями, ASM2IR с IR-эквивалентами.
+Оба варианта ASM2IR запускаются на ExecutionEngine (MCJIT).
+Описание, тесты и команды — [asm/README.md](asm/README.md).
+
+```bash
+make asm LLVM_CONFIG=llvm-config-18
+TRACE_FRAMES=4 build/asm/asm-run asm/app.s full
+make asm-test LLVM_CONFIG=llvm-config-18
+```

@@ -1,0 +1,14 @@
+app {
+    let n = 3;
+    for x in 0 .. n {
+        n = 0;
+        let y = 0;
+        while y <= 4 {
+            if y > x { break; }
+            pixel(x, y, x * 10 + y);
+            y = y + 1;
+        }
+    }
+    for i in 2 .. 1 { pixel(7, 7, 7); }
+    present;
+}

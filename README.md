@@ -141,3 +141,16 @@ make asm LLVM_CONFIG=llvm-config-18
 TRACE_FRAMES=4 build/asm/asm-run asm/app.s full
 make asm-test LLVM_CONFIG=llvm-config-18
 ```
+
+## Задание №5. Фронтенд языка J32
+
+[Фрактал на J32](lang/app.j32) переводится в LLVM IR фронтендом на
+Flex и Bison. ExecutionEngine исполняет программу через LLVM Interpreter
+или MCJIT и подключает графические функции SDL2.
+[Грамматика, примеры и проверки](lang/README.md).
+
+```bash
+make lang LLVM_CONFIG=llvm-config-18
+TRACE_FRAMES=4 build/lang/j32 lang/app.j32 --engine=interpreter
+make lang-test LLVM_CONFIG=llvm-config-18
+```

@@ -1,0 +1,70 @@
+// Dynamic Julia set, fixed point with 12 fractional bits.
+fn triangle(phase, period, amplitude) {
+    let t = phase % period;
+    if t < 0 { t = t + period; }
+    if t >= period / 2 { t = period - t; }
+    return t * 4 * amplitude / period - amplitude;
+}
+
+fn iterations(re, im, c_re, c_im) {
+    let n = 0;
+    while n < 48 {
+        if re > 8192 || re < -8192 || im > 8192 || im < -8192 {
+            break;
+        }
+        let rr = re * re;
+        let ii = im * im;
+        if rr + ii > 67108864 { break; }
+
+        let next_re = (rr - ii) / 4096 + c_re;
+        im = (2 * re * im) / 4096 + c_im;
+        re = next_re;
+        n = n + 1;
+    }
+    return n;
+}
+
+fn wave(phase) {
+    let t = phase & 255;
+    if t >= 128 { t = 255 - t; }
+    return t * 2;
+}
+
+fn color(n, time) {
+    let argb = 0xff030008;
+    if n != 48 {
+        let phase = madd(n, 9, time) & 255;
+        let brightness = 48 + udiv(n * 207, 48);
+        let red   = udiv(wave(phase) * brightness, 255);
+        let green = udiv(wave(phase + 85) * brightness, 255);
+        let blue  = udiv(wave(phase + 170) * brightness, 255);
+        argb = 0xff000000 | (red << 16) | (green << 8) | blue;
+    }
+    return argb;
+}
+
+app {
+    let frame = 0;
+    while 1 {
+        let c_re = -3210 + triangle(frame, 600, 220);
+        let c_im = 640 + triangle(frame + 170, 840, 260);
+        for gy in 0 .. 192 {
+            let y = -3686 + udiv(gy * 7372, 191);
+            for gx in 0 .. 384 {
+                let x = -7373 + udiv(gx * 14746, 383);
+                let n = iterations(x, y, c_re, c_im);
+                let ink = color(n, frame / 3);
+                let left = madd(gx, 4, 1);
+                let top = madd(gy, 4, 1);
+                for dy in 0 .. 2 {
+                    for dx in 0 .. 2 {
+                        pixel(left + dx, top + dy, ink);
+                    }
+                }
+            }
+        }
+        present;
+        frame = frame + 1;
+        if frame == 1000000 { frame = 0; }
+    }
+}

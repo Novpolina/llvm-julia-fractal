@@ -1,0 +1,14 @@
+fn offset() { return 7; }
+
+fn shift(x) {
+    x = x + offset();
+    return x;
+}
+
+app {
+    let x = 1;
+    pixel(x, shift(x), shift(shift(x)));
+    present;
+    pixel(x, 0, 0xff030008);
+    present;
+}

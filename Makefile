@@ -42,3 +42,4 @@ clean:
 include pass/targets.mk
 include irgen/targets.mk
 include asm/targets.mk
+include lang/targets.mk

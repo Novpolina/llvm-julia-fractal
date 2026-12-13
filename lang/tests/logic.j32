@@ -1,0 +1,17 @@
+fn mark(x) {
+    pixel(x, 0, x);
+    return x;
+}
+
+app {
+    let a = 0 && mark(8);
+    let b = -1 || mark(9);
+    if !a && (b && mark(2) || mark(3)) {
+        let b = 42;
+        pixel(1, 0, b);
+    } else {
+        pixel(0, 0, 0);
+    }
+    if b != 1 { pixel(0, 0, 0); } else { pixel(4, 0, b); }
+    present;
+}

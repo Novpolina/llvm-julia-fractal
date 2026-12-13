@@ -1,0 +1,16 @@
+fn sample(a, b) {
+    pixel(0, 0, a / b);
+    pixel(1, 0, a % b);
+    pixel(2, 0, udiv(a, b));
+    return madd(a, 2, b);
+}
+
+app {
+    pixel(3, 0, sample(-7, 3));
+    pixel(3, 1, sample(0x80000000, -1));
+    pixel(3, 2, sample(12, 0));
+    pixel(4, 0, 0xffffffff + 2 * 3);
+    pixel(5, 0, 1 << 32 + 3 | 15 & 6 ^ 1);
+    pixel(6, 0, 24 / 3 / 2 - (3 - 1));
+    present;
+}

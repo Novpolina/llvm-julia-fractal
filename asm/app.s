@@ -1,175 +1,173 @@
 ; Julia32: lowered from irgen/app.generated.ll; regenerate: make asm-regenerate
+; Physical registers used: 15/16
 bb0:
     JMP edge_bb0_bb2
 bb2:
     SREM r1 r0 600
     SLT r2 r1 0
-    SEL r3 r2 600 0
-    ADD r4 r3 r1
-    SLT r5 r4 300
-    SUB r6 600 r4
-    SEL r7 r5 r4 r6
-    MUL r8 r7 880
-    SDIV r9 r8 600
-    ADD r10 r9 -3430
-    ADD r11 r0 170
-    SREM r12 r11 840
-    SLT r13 r12 0
-    SEL r14 r13 840 0
-    ADD r15 r14 r12
-    SLT r16 r15 420
-    SUB r17 840 r15
-    SEL r18 r16 r15 r17
-    MUL r19 r18 1040
-    SDIV r20 r19 840
-    ADD r21 r20 380
-    SDIV r22 r0 3
+    SEL r2 r2 600 0
+    ADD r1 r2 r1
+    SLT r2 r1 300
+    SUB r3 600 r1
+    SEL r1 r2 r1 r3
+    MUL r1 r1 880
+    SDIV r1 r1 600
+    ADD r1 r1 -3430
+    ADD r2 r0 170
+    SREM r2 r2 840
+    SLT r3 r2 0
+    SEL r3 r3 840 0
+    ADD r2 r3 r2
+    SLT r3 r2 420
+    SUB r4 840 r2
+    SEL r2 r3 r2 r4
+    MUL r2 r2 1040
+    SDIV r2 r2 840
+    ADD r2 r2 380
+    SDIV r3 r0 3
     JMP edge_bb2_bb27
 bb27:
-    MUL r24 r23 7372
-    UDIV r25 r24 191
-    ADD r26 r25 -3686
-    SHL r27 r23 2
-    OR r28 r27 1
-    OR r29 r27 2
+    MUL r5 r4 7372
+    UDIV r5 r5 191
+    ADD r5 r5 -3686
+    SHL r7 r4 2
+    OR r6 r7 1
+    OR r7 r7 2
     JMP edge_bb27_bb36
 bb36:
-    MUL r31 r30 14746
-    UDIV r32 r31 383
-    ADD r33 r32 -7373
+    MUL r9 r8 14746
+    UDIV r9 r9 383
+    ADD r9 r9 -7373
     JMP edge_bb36_bb42
 bb42:
-    ADD r37 r34 -8193
-    ULT r38 r37 -16385
-    SGT r39 r35 8192
-    SEL r40 r38 1 r39
-    SLT r41 r35 -8192
-    SEL r42 r40 1 r41
-    BR r42 bb70 bb53
+    ADD r12 r10 -8193
+    ULT r12 r12 -16385
+    SGT r13 r11 8192
+    SEL r12 r12 1 r13
+    SLT r13 r11 -8192
+    SEL r12 r12 1 r13
+    BR r12 bb70 bb53
 bb53:
-    MUL r43 r34 r34
-    MUL r44 r35 r35
-    ADD r45 r44 r43
-    UGT r46 r45 67108864
-    BR r46 bb70 bb59
+    MUL r12 r10 r10
+    MUL r13 r11 r11
+    ADD r14 r13 r12
+    UGT r14 r14 67108864
+    BR r14 bb70 bb59
 bb59:
-    SUB r47 r43 r44
-    SDIV r48 r47 4096
-    ADD r49 r10 r48
-    SHL r50 r34 1
-    MUL r51 r50 r35
-    SDIV r52 r51 4096
-    ADD r53 r21 r52
-    ADD r54 r36 1
-    EQ r55 r54 48
-    BR r55 edge_bb59_bb108 edge_bb59_bb42
+    SUB r12 r12 r13
+    SDIV r12 r12 4096
+    ADD r12 r1 r12
+    SHL r10 r10 1
+    MUL r10 r10 r11
+    SDIV r10 r10 4096
+    ADD r10 r2 r10
+    ADD r9 r9 1
+    EQ r11 r9 48
+    BR r11 edge_bb59_bb108 edge_bb59_bb42
 bb70:
-    EQ r56 r36 48
-    BR r56 edge_bb70_bb108 bb73
+    EQ r10 r9 48
+    BR r10 edge_bb70_bb108 bb73
 bb73:
-    MADD r58 r36 9 r22
-    AND r59 r58 255
-    MUL r60 r36 207
-    UDIV r61 r60 48
-    ADD r62 r61 48
-    ULT r63 r59 128
-    SHL r64 r59 1
-    XOR r65 r64 510
-    SEL r66 r63 r64 r65
-    MUL r67 r66 r62
-    UDIV r68 r67 255
-    ADD r69 r58 85
-    AND r70 r69 255
-    ULT r71 r70 128
-    SHL r72 r70 1
-    XOR r73 r72 510
-    SEL r74 r71 r72 r73
-    MUL r75 r74 r62
-    UDIV r76 r75 255
-    ADD r77 r58 170
-    AND r78 r77 255
-    ULT r79 r78 128
-    SHL r80 r78 1
-    XOR r81 r80 510
-    SEL r82 r79 r80 r81
-    MUL r83 r82 r62
-    UDIV r84 r83 255
-    SHL r85 r68 16
-    SHL r86 r76 8
-    OR r87 r84 r85
-    OR r88 r87 r86
-    OR r89 r88 -16777216
+    MADD r10 r9 9 r3
+    AND r11 r10 255
+    MUL r9 r9 207
+    UDIV r9 r9 48
+    ADD r9 r9 48
+    ULT r12 r11 128
+    SHL r11 r11 1
+    XOR r13 r11 510
+    SEL r11 r12 r11 r13
+    MUL r11 r11 r9
+    UDIV r11 r11 255
+    ADD r12 r10 85
+    AND r13 r12 255
+    ULT r12 r13 128
+    SHL r13 r13 1
+    XOR r14 r13 510
+    SEL r12 r12 r13 r14
+    MUL r12 r12 r9
+    UDIV r12 r12 255
+    ADD r10 r10 170
+    AND r13 r10 255
+    ULT r10 r13 128
+    SHL r13 r13 1
+    XOR r14 r13 510
+    SEL r10 r10 r13 r14
+    MUL r9 r10 r9
+    UDIV r9 r9 255
+    SHL r10 r11 16
+    SHL r11 r12 8
+    OR r9 r9 r10
+    OR r9 r9 r11
+    OR r9 r9 -16777216
     JMP edge_bb73_bb108
 bb108:
-    SHL r91 r30 2
-    OR r92 r91 1
-    PIXEL r92 r28 r90
-    OR r93 r91 2
-    PIXEL r93 r28 r90
-    PIXEL r92 r29 r90
-    PIXEL r93 r29 r90
-    ADD r94 r30 1
-    EQ r95 r94 384
-    BR r95 bb120 edge_bb108_bb36
+    SHL r11 r8 2
+    OR r10 r11 1
+    PIXEL r10 r6 r9
+    OR r11 r11 2
+    PIXEL r11 r6 r9
+    PIXEL r10 r7 r9
+    PIXEL r11 r7 r9
+    ADD r8 r8 1
+    EQ r9 r8 384
+    BR r9 bb120 edge_bb108_bb36
 bb120:
-    ADD r96 r23 1
-    EQ r97 r96 192
-    BR r97 bb124 edge_bb120_bb27
+    ADD r4 r4 1
+    EQ r5 r4 192
+    BR r5 bb124 edge_bb120_bb27
 bb124:
     FLUSH
-    ADD r98 r0 1
-    EQ r99 r98 1000000
-    SEL r100 r99 0 r98
+    ADD r0 r0 1
+    EQ r1 r0 1000000
+    SEL r0 r1 0 r0
     JMP edge_bb124_bb2
 edge_bb0_bb2:
-    MOV r112 0
-    MOV r0 r112
+    MOV r11 0
+    MOV r0 r11
     JMP bb2
 edge_bb2_bb27:
-    MOV r112 0
-    MOV r23 r112
+    MOV r11 0
+    MOV r4 r11
     JMP bb27
 edge_bb27_bb36:
-    MOV r112 0
-    MOV r30 r112
+    MOV r11 0
+    MOV r8 r11
     JMP bb36
 edge_bb36_bb42:
-    MOV r112 r33
-    MOV r113 r26
-    MOV r114 0
-    MOV r34 r112
-    MOV r35 r113
-    MOV r36 r114
+    MOV r11 r9
+    MOV r12 r5
+    MOV r9 0
+    MOV r10 r11
+    MOV r11 r12
     JMP bb42
 edge_bb59_bb108:
-    MOV r112 -16580600
-    MOV r90 r112
+    MOV r11 -16580600
+    MOV r9 r11
     JMP bb108
 edge_bb59_bb42:
-    MOV r112 r49
-    MOV r113 r53
-    MOV r114 r54
-    MOV r34 r112
-    MOV r35 r113
-    MOV r36 r114
+    MOV r11 r12
+    MOV r12 r10
+    MOV r10 r11
+    MOV r11 r12
     JMP bb42
 edge_bb70_bb108:
-    MOV r112 -16580600
-    MOV r90 r112
+    MOV r11 -16580600
+    MOV r9 r11
     JMP bb108
 edge_bb73_bb108:
-    MOV r112 r89
-    MOV r90 r112
+    MOV r11 r9
+    MOV r9 r11
     JMP bb108
 edge_bb108_bb36:
-    MOV r112 r94
-    MOV r30 r112
+    MOV r11 r8
+    MOV r8 r11
     JMP bb36
 edge_bb120_bb27:
-    MOV r112 r96
-    MOV r23 r112
+    MOV r11 r4
+    MOV r4 r11
     JMP bb27
 edge_bb124_bb2:
-    MOV r112 r100
-    MOV r0 r112
+    MOV r11 r0
+    MOV r0 r11
     JMP bb2

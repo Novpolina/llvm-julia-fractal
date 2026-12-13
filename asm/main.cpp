@@ -13,7 +13,8 @@
 #include <stdexcept>
 #include <vector>
 using namespace llvm;
-static uint32_t R[128]{};
+static constexpr unsigned RegisterCount = 16;
+static uint32_t R[RegisterCount]{};
 static int64_t signedValue(uint32_t a) {
   return a <= INT32_MAX ? int64_t(a) : int64_t(a) - 4294967296LL;
 }
@@ -75,7 +76,7 @@ static Operand operand(const std::string &s) {
   size_t used = 0;
   long long n = std::stoll(number, &used, 10);
   if (used != number.size() ||
-      (reg ? (n < 0 || n >= 128) : (n < INT32_MIN || n > UINT32_MAX)))
+      (reg ? (n < 0 || n >= RegisterCount) : (n < INT32_MIN || n > UINT32_MAX)))
     throw std::runtime_error("invalid operand: " + s);
   return {reg, uint32_t(n)};
 }
@@ -232,7 +233,7 @@ static std::unique_ptr<Module> generate(LLVMContext &ctx, bool external) {
   auto m = std::make_unique<Module>(
       external ? "julia.asm.extern" : "julia.asm.full", ctx);
   IRBuilder<> b(ctx);
-  auto *ty = ArrayType::get(b.getInt32Ty(), 128);
+  auto *ty = ArrayType::get(b.getInt32Ty(), RegisterCount);
   auto *regs = new GlobalVariable(*m, ty, false, GlobalValue::ExternalLinkage,
                                   nullptr, "registers");
   auto *f = Function::Create(FunctionType::get(b.getVoidTy(), false),

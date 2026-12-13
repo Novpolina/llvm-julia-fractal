@@ -4,7 +4,73 @@ from pathlib import Path
 import sys
 
 
-def lower(text):
+REGISTER_COUNT = 16
+
+
+def allocate(lines, limit=REGISTER_COUNT):
+    """Color an interference graph after phi lowering, including loop edges."""
+    code = []
+    labels = {}
+    for line in lines:
+        tokens = line.split()
+        if not tokens or tokens[0].startswith(';'):
+            continue
+        if tokens[0].endswith(':'):
+            labels[tokens[0][:-1]] = len(code)
+        else:
+            code.append(tokens)
+    def regs(tokens):
+        return {t for t in tokens if re.fullmatch(r'r\d+', t)}
+    definitions, uses, successors = [], [], []
+    for pc, tokens in enumerate(code):
+        op = tokens[0]
+        data = op not in ('BR', 'JMP', 'HALT', 'PIXEL', 'FLUSH')
+        definitions.append({tokens[1]} if data else set())
+        uses.append(regs(tokens[2:] if data else tokens[1:2] if op == 'BR'
+                         else tokens[1:] if op == 'PIXEL' else []))
+        successors.append([labels[t] for t in tokens[-2:]] if op == 'BR'
+                          else [labels[tokens[1]]] if op == 'JMP'
+                          else [] if op == 'HALT' else [pc + 1])
+    live_in = [set() for _ in code]
+    live_out = [set() for _ in code]
+    changed = True
+    while changed:
+        changed = False
+        for pc in reversed(range(len(code))):
+            out = set().union(*(live_in[s] for s in successors[pc]))
+            incoming = uses[pc] | (out - definitions[pc])
+            changed |= incoming != live_in[pc] or out != live_out[pc]
+            live_in[pc], live_out[pc] = incoming, out
+    graph = {r: set() for tokens in code for r in regs(tokens)}
+    for pc in range(len(code)):
+        # A dead destination still writes a register; it must not clobber
+        # another live value. Also keep simultaneous input operands distinct.
+        for group in (live_in[pc], live_out[pc] | definitions[pc]):
+            for r in group:
+                graph[r].update(group - {r})
+    colors = {}
+    while len(colors) < len(graph):
+        r = max((r for r in graph if r not in colors), key=lambda r: (
+            len({colors[n] for n in graph[r] if n in colors}),
+            len(graph[r]), -int(r[1:])))
+        forbidden = {colors[n] for n in graph[r] if n in colors}
+        color = next((c for c in range(limit) if c not in forbidden), None)
+        if color is None:
+            raise ValueError(f'not enough registers ({limit}); spilling is not implemented')
+        colors[r] = color
+    result = []
+    for line in lines:
+        if not line.lstrip().startswith(';'):
+            line = re.sub(r'\br\d+\b', lambda m: f'r{colors[m[0]]}', line)
+            tokens = line.split()
+            if len(tokens) == 3 and tokens[0] == 'MOV' and tokens[1] == tokens[2]:
+                continue
+        result.append(line)
+    result.insert(1, f'; Physical registers used: {max(colors.values(), default=-1) + 1}/{limit}')
+    return result
+
+
+def lower(text, allocate_registers=True):
     blocks = {}
     active = None
     for line in text.splitlines():
@@ -20,8 +86,6 @@ def lower(text):
         s = s.strip()
         if s.startswith('%'):
             n = int(s[1:])
-            if n >= 112:
-                raise ValueError('SSA register allocation exceeds r111')
             return 'r' + str(n)
         return {'true': '1', 'false': '0'}.get(s, s)
     phis = {}
@@ -79,14 +143,16 @@ def lower(text):
                     pos+=2
                     continue
             output.append('    '+' '.join(a));pos+=1
+    scratch = 1 + max(map(int, re.findall(r'%(\d+)', text)), default=-1)
     for name, (src,dst) in edges.items():
         output.append(name+':')
-        if len(phis[dst])>16: raise ValueError('too many parallel copies')
         for n, (_, incoming) in enumerate(phis[dst]):
-            output.append(f'    MOV r{112+n} {incoming[src]}')
+            output.append(f'    MOV r{scratch+n} {incoming[src]}')
         for n, (register, _) in enumerate(phis[dst]):
-            output.append(f'    MOV {register} r{112+n}')
+            output.append(f'    MOV {register} r{scratch+n}')
         output.append('    JMP '+dst)
+    if allocate_registers:
+        output = allocate(output)
     return '\n'.join(output)+'\n'
 
 
